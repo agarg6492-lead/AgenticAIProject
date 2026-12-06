@@ -1,0 +1,15 @@
+[
+{
+"inputs": {
+"image_path": "sample_story_leo.png"
+},
+"outputs": {
+"answer": "A high-quality, colorful cartoon illustration of a young boy with brown hair wearing a bright yellow raincoat and dark blue boots, crouching down to hold a small, wet, brown puppy in his hands. The boy is smiling with a gentle expression. Above them is a large, black open umbrella protecting them from the heavy rain. The background features a house window with warm yellow light glowing from inside, revealing curtains, set into a light-colored wall. Light blue rain streaks fall across the scene. The ground is brown dirt with small patches of green grass. The style is modern storybook vector art with thick outlines and soft, bright colors",
+"token_usage": {
+"completion_tokens": 325,
+"prompt_tokens": 1946,
+"total_tokens": 2271
+}
+}
+}
+]

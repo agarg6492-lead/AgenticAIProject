@@ -52,7 +52,7 @@ VISION_MODEL = os.getenv(
     "qwen/qwen3.8-27b"
 )
 
-MODEL_TEMPERATURE = 0
+MODEL_TEMPERATURE =1
 
 # ==========================================================
 # LANGSMITH CONFIGURATION

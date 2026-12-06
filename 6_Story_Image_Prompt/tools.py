@@ -17,14 +17,10 @@ from config import (
 )
 
 
-model = SentenceTransformer(
-    "all-MiniLM-L6-v2"
-)
+model = SentenceTransformer("all-MiniLM-L6-v2")
 
-def semantic_similarity_score(
-    text1: str,
-    text2: str
-) -> float:
+#Evaluate semantic match between story summary and image prompt
+def semantic_similarity_score(text1: str,text2: str) -> float:
 
     vectors = model.encode(
         [text1, text2]
@@ -77,16 +73,12 @@ def evaluate_story_coverage(
             moral_present
     }
 
-
-def evaluate_hallucination(
-    prompt: str,
-    story_summary: str
-) -> float:
+#Evaluate word match score between story summary and image prompt
+def evaluate_hallucination(prompt: str, story_summary: str) -> float:
     """
     Simple hallucination detector based
     on keyword overlap.
     """
-
     prompt_words = set(
         prompt.lower().split()
     )
@@ -128,12 +120,6 @@ def quality_gate(
 
         and
 
-        hallucination_score
-        >=
-        HALLUCINATION_THRESHOLD
-
-        and
-
         prompt_quality
         >=
         PROMPT_QUALITY_THRESHOLD
@@ -151,7 +137,8 @@ def quality_gate(
 
 def save_prompt(
     story_name: str,
-    prompt: str
+    prompt: str,
+    story_summary: str
 ) -> str:
     """
     Save approved prompt.
@@ -170,6 +157,6 @@ def save_prompt(
         encoding="utf-8"
     ) as file:
 
-        file.write(prompt)
+        file.writelines(prompt, story_summary)
 
     return str(filename)

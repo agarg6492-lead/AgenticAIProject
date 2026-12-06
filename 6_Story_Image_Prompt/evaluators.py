@@ -4,94 +4,72 @@ evaluators.py
 LangSmith evaluators.
 """
 
-from sentence_transformers import (
-    SentenceTransformer
-)
-
-from sklearn.metrics.pairwise import (
-    cosine_similarity
-)
-
+from sentence_transformers import (SentenceTransformer)
+import json
+import time
+from app import generate_prompt
 import numpy as np
+from tools import (semantic_similarity_score)
 
-_model = SentenceTransformer(
-    "all-MiniLM-L6-v2"
-)
+#Load expected output from dataset json file
+with open(
+    "datasets/expected_outputs.json"
+) as f:
 
+    dataset = json.load(f)
 
-def semantic_match(run, example):
-    """
-    Semantic similarity evaluator.
-    """
+for item in dataset:
 
-    expected = example.outputs["answer"]
+    image_path = item["image_path"]
+    expected_prompt = item["expected_prompt"]
 
-    actual = run.outputs["answer"]
+    #store start time
+    start = time.time()
 
-    vectors = _model.encode(
-        [
-            expected,
-            actual
-        ]
+    #Call the prompt generation method for actual output
+    result = generate_prompt(
+        image_path
     )
 
-    score = cosine_similarity(
-        vectors[0].reshape(1, -1),
-        vectors[1].reshape(1, -1)
-    )[0][0]
+    end = time.time()
 
-    return {
-        "key":
-            "semantic_similarity",
+    actual_prompt = result[
+        "image_prompt"
+    ]
 
-        "score":
-            float(score)
-    }
+    similarity = (
+        semantic_similarity_score(
+            expected_prompt,
+            actual_prompt
+        )
+        )
 
-
-def token_usage(
-    run,
-    example
-):
-    """
-    Log token usage.
-    """
-
-    usage = run.outputs.get(
+    token_usage = result.get(
         "token_usage",
         {}
     )
 
-    return {
-        "key":
-            "total_tokens",
+    latency = end - start
+    print("\n==========")
 
-        "score":
-            usage.get(
-                "total_tokens",
-                0
-            )
-    }
-
-
-def latency(
-    run,
-    example
-):
-    """
-    Runtime latency.
-    """
-
-    duration = (
-        run.end_time
-        -
-        run.start_time
+    print(
+        "Image:",
+        image_path
     )
 
-    return {
-        "key":
-            "latency",
+    print(
+        "Semantic Similarity:",
+        similarity
+    )
 
-        "score":
-            duration.total_seconds()
-    }
+    print(
+        "Latency:",
+        latency
+    )
+
+    print(
+        "Token Usage:",
+        token_usage
+    )
+
+    print("==========\n")

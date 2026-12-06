@@ -103,7 +103,7 @@ def evaluation_node(
     state[
         "hallucination_score"
     ] = (
-        semantic_similarity_score(
+        evaluate_hallucination(
             state["image_prompt"],
             state["story_summary"]
         )
@@ -175,8 +175,11 @@ def save_node(
 
     save_prompt(
         state["story_name"],
-        state["image_prompt"]
+        state["image_prompt"],
+        state["story_summary"]
     )
+
+    print("STATE:", state)
 
     return state
 
